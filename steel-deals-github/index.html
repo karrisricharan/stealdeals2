@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820">
+<title>Steel Deals | Smart Finds, Better Deals</title>
+<style>
+:root{--bg:#f4f6f8;--ink:#17212b;--muted:#687582;--dark:#101820;--accent:#f2a900;--card:#fff;--line:#e5e9ed;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #10182020}
+.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.35rem;letter-spacing:.2px}.logo{height:39px;width:39px;border-radius:12px;background:var(--accent);display:grid;place-items:center;color:#111;font-weight:1000;font-size:1.2rem}
+.brand small{display:block;font-size:.65rem;letter-spacing:2px;color:#b9c1c9;font-weight:600;margin-top:1px}
+.nav-actions{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer;transition:.18s;font-size:.9rem}.btn:hover{transform:translateY(-1px);filter:brightness(.97)}.btn-dark{background:#273440;color:#fff;border:1px solid #44515d}.btn-yellow{background:var(--accent);color:#161616}.btn-light{background:#eef1f4;color:#26313b}.btn-small{padding:8px 11px;font-size:.82rem}
+.hero{background:linear-gradient(120deg,#111d27,#263947);color:white;padding:54px 22px 48px}.hero-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:30px}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.06;margin:0 0 14px;max-width:650px}.hero h1 span{color:var(--accent)}.hero p{color:#c8d1d8;max-width:560px;line-height:1.65;margin:0}.hero-tag{border:1px solid #64727d;background:#ffffff0c;border-radius:16px;padding:17px 20px;min-width:180px;text-align:center}.hero-tag strong{display:block;color:var(--accent);font-size:1.8rem}.hero-tag span{font-size:.8rem;color:#c8d1d8}
+main{max-width:1180px;margin:auto;padding:28px 22px 60px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:220px;max-width:430px;position:relative}.search input{width:100%;padding:13px 15px 13px 42px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:.95rem;outline:none}.search input:focus{border-color:#d69a0a;box-shadow:0 0 0 3px #f2a90025}.search:before{content:"⌕";position:absolute;left:15px;top:7px;font-size:1.5rem;color:#71808c}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.filter{border:1px solid var(--line);background:#fff;color:#52606b;padding:8px 13px;border-radius:30px;cursor:pointer;font-weight:650;font-size:.83rem}.filter.active{background:var(--dark);color:white;border-color:var(--dark)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:20px 0 16px;gap:10px}.section-head h2{font-size:1.35rem;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:.87rem}.count{font-size:.82rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 3px 12px #15233108;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #15233112}.photo-link{display:block;background:#edf0f2;aspect-ratio:1/1;overflow:hidden;position:relative}.photo-link img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.product:hover .photo-link img{transform:scale(1.035)}.deal-label{position:absolute;left:11px;top:11px;background:var(--accent);color:#161616;font-size:.68rem;font-weight:900;padding:6px 9px;border-radius:7px;text-transform:uppercase;letter-spacing:.4px}.product-body{padding:14px;display:flex;flex-direction:column;flex:1}.category{font-size:.7rem;color:#8a6510;font-weight:850;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}.product h3{font-size:1rem;line-height:1.35;margin:0 0 8px;min-height:2.7em}.description{color:var(--muted);font-size:.82rem;line-height:1.45;margin:0 0 13px;flex:1}.product-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:900;font-size:1.05rem}.old-price{font-size:.78rem;color:#8c969e;text-decoration:line-through;margin-left:5px;font-weight:500}.buy{display:block;text-decoration:none;text-align:center;background:var(--dark);color:white;padding:10px 12px;border-radius:9px;font-size:.82rem;font-weight:800;margin-top:13px}.buy:hover{background:#304453}.empty{grid-column:1/-1;text-align:center;padding:55px 20px;background:white;border:1px dashed #cbd3d9;border-radius:16px;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:6px}
+footer{background:#101820;color:#c2cbd2;padding:26px 22px;text-align:center;font-size:.82rem;line-height:1.6}footer strong{color:white}
+.modal-backdrop{position:fixed;inset:0;background:#07111bcc;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{background:white;width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:23px;box-shadow:0 25px 80px #0005}.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{margin:0;font-size:1.3rem}.close{border:0;background:#eef1f4;border-radius:9px;width:35px;height:35px;font-size:1.3rem;cursor:pointer}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:.8rem;font-weight:800;color:#48545e}.field input,.field textarea,.field select{border:1px solid #dce2e7;border-radius:9px;padding:11px;font:inherit;font-size:.9rem;outline:none;width:100%}.field textarea{resize:vertical;min-height:75px}.field input:focus,.field textarea:focus,.field select:focus{border-color:#d69a0a}.preview{width:100%;height:145px;object-fit:contain;background:#f0f2f4;border-radius:10px;display:none}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.admin-note{background:#fff7df;border:1px solid #f4dfa2;padding:11px 13px;border-radius:10px;font-size:.8rem;line-height:1.5;color:#69511a;margin-bottom:15px}.admin-list{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}.admin-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf0f2}.admin-item img{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#eee}.admin-item .item-name{flex:1;font-size:.85rem;font-weight:750}.admin-item button{border:0;background:#fff0f0;color:#b42318;padding:7px 9px;border-radius:7px;cursor:pointer;font-weight:700}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#17212b;color:white;padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:40;font-size:.88rem}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.nav{padding:12px 15px}.hero{padding:39px 17px}.hero-inner{display:block}.hero-tag{display:none}main{padding:22px 14px 45px}.product-body{padding:11px}.product h3{font-size:.9rem}.description{font-size:.77rem}.buy{padding:9px 8px}.nav-actions .btn{padding:9px 10px;font-size:.78rem}.brand{font-size:1.12rem}.logo{width:35px;height:35px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.product h3{font-size:.84rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand"><div class="logo">S</div><div>STEEL DEALS<small>SMART FINDS. BETTER DEALS.</small></div></div>
+    <div class="nav-actions"><button class="btn btn-dark" id="adminOpen">⚙ Manage</button></div>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div><h1>Find your next <span>great deal.</span></h1><p>Hand-picked products, all in one place. Explore the collection and tap a product to visit the store.</p></div>
+    <div class="hero-tag"><strong id="heroCount">0+</strong><span>deals to discover</span></div>
+  </div>
+</section>
+<main>
+  <div class="toolbar">
+    <div><div class="section-head" style="margin:0"><div><h2>Latest deals</h2><p>Products selected for you</p></div></div></div>
+    <div class="search"><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="section-head"><div><h2>Explore products</h2><p>Tap the image or button to view the product.</p></div><span class="count" id="resultCount"></span></div>
+  <div class="grid" id="productGrid"></div>
+</main>
+<footer><strong>STEEL DEALS</strong><br>Product links may be affiliate links. If you buy through them, Steel Deals may earn a commission at no extra cost to you.<br>Prices and availability can change. Please check the retailer's page before purchasing.</footer>
+
+<div class="modal-backdrop" id="adminModal">
+ <div class="modal">
+  <div class="modal-top"><h2>Manage your products</h2><button class="close" id="closeModal" aria-label="Close">×</button></div>
+  <div class="admin-note"><strong>Owner tools:</strong> Add a product image, product details and your affiliate URL. Products are saved in this browser. This starter version does not yet sync products between devices or visitors.</div>
+  <form id="productForm">
+   <div class="form-grid">
+    <div class="field full"><label for="imageFile">Product image *</label><input id="imageFile" type="file" accept="image/*"><img id="imagePreview" class="preview" alt="Image preview"></div>
+    <div class="field full"><label for="productName">Product name *</label><input id="productName" required maxlength="90" placeholder="e.g. Wireless headphones"></div>
+    <div class="field"><label for="category">Category</label><input id="category" maxlength="30" placeholder="Electronics"></div>
+    <div class="field"><label for="price">Price (optional)</label><input id="price" maxlength="30" placeholder="₹1,499"></div>
+    <div class="field full"><label for="productUrl">Affiliate product link *</label><input id="productUrl" type="url" required placeholder="https://..."></div>
+    <div class="field full"><label for="description">Short description</label><textarea id="description" maxlength="180" placeholder="A quick note about this product..."></textarea></div>
+    <div class="field"><label for="badgeText">Small label (optional)</label><input id="badgeText" maxlength="18" placeholder="HOT DEAL"></div>
+   </div>
+   <div class="form-actions"><button type="button" class="btn btn-light" id="cancelForm">Cancel</button><button type="submit" class="btn btn-yellow">Save product</button></div>
+  </form>
+  <div class="admin-list"><h3 style="font-size:1rem;margin:0 0 8px">Your products</h3><div id="adminProductList"></div></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+ const STORAGE_KEY = "steelDealsProducts_v1";
+ const starterProducts = [
+  {id:"sample-1",name:"Minimal Desk Lamp",category:"Home",price:"₹899",url:"https://example.com",description:"A clean, modern desk lamp for your study or workspace.",badge:"SAMPLE",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80"},
+  {id:"sample-2",name:"Everyday Backpack",category:"Accessories",price:"₹1,299",url:"https://example.com",description:"A versatile everyday backpack for work, college and travel.",badge:"SAMPLE",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"},
+  {id:"sample-3",name:"Wireless Headphones",category:"Electronics",price:"₹1,999",url:"https://example.com",description:"A simple example listing. Replace it with your own affiliate product.",badge:"SAMPLE",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"},
+  {id:"sample-4",name:"Stainless Steel Bottle",category:"Lifestyle",price:"₹499",url:"https://example.com",description:"A reusable bottle for daily use. Add your own product details.",badge:"SAMPLE",image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80"}
+ ];
+ let products = loadProducts();
+ let selectedImage = "";
+ let activeCategory = "All";
+ const grid = document.getElementById("productGrid");
+ const modal = document.getElementById("adminModal");
+ const $ = id => document.getElementById(id);
+
+ function loadProducts(){
+   try { const saved=localStorage.getItem(STORAGE_KEY); return saved ? JSON.parse(saved) : starterProducts; }
+   catch(e){ return starterProducts; }
+ }
+ function saveProducts(){
+   try { localStorage.setItem(STORAGE_KEY,JSON.stringify(products)); return true; }
+   catch(e){ showToast("Storage is full. Try a smaller image."); return false; }
+ }
+ function safeUrl(value){
+   try { const u=new URL(value); return ["http:","https:"].includes(u.protocol) ? u.href : ""; }
+   catch(e){ return ""; }
+ }
+ function escapeHtml(s=""){
+   return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ }
+ function categories(){ return ["All",...new Set(products.map(p=>(p.category||"Other").trim()).filter(Boolean))]; }
+ function renderFilters(){
+   $("filters").innerHTML=categories().map(c=>`<button class="filter ${c===activeCategory?"active":""}" data-category="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("");
+   $("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.category;renderFilters();renderProducts();}));
+ }
+ function renderProducts(){
+   const term=$("searchInput").value.trim().toLowerCase();
+   const shown=products.filter(p=>(activeCategory==="All"||(p.category||"Other")===activeCategory)&&`${p.name} ${p.category} ${p.description}`.toLowerCase().includes(term));
+   $("heroCount").textContent=products.length+"+";
+   $("resultCount").textContent=`${shown.length} product${shown.length===1?"":"s"}`;
+   if(!shown.length){grid.innerHTML='<div class="empty"><strong>No products found</strong>Try another search or category.</div>';return;}
+   grid.innerHTML=shown.map(p=>{
+     const url=safeUrl(p.url);
+     const img=escapeHtml(p.image||"");
+     const title=escapeHtml(p.name);
+     return `<article class="product">
+       <a class="photo-link" href="${escapeHtml(url||"#")}" ${url?'target="_blank" rel="sponsored nofollow noopener"':'aria-disabled="true"'} aria-label="View ${title}">
+         <img src="${img}" alt="${title}" loading="lazy" onerror="this.style.opacity='.25';this.alt='Image unavailable';">
+         ${p.badge?`<span class="deal-label">${escapeHtml(p.badge)}</span>`:""}
+       </a>
+       <div class="product-body"><div class="category">${escapeHtml(p.category||"Other")}</div><h3>${title}</h3>
+       <p class="description">${escapeHtml(p.description||"")}</p>
+       <div class="product-foot"><span class="price">${escapeHtml(p.price||"View deal")}</span></div>
+       <a class="buy" href="${escapeHtml(url||"#")}" ${url?'target="_blank" rel="sponsored nofollow noopener"':'aria-disabled="true"'}>View deal ↗</a>
+       </div></article>`;
+   }).join("");
+ }
+ function renderAdminList(){
+   $("adminProductList").innerHTML=products.length?products.map(p=>`<div class="admin-item"><img src="${escapeHtml(p.image||"")}" alt=""><div class="item-name">${escapeHtml(p.name)}</div><button data-delete="${escapeHtml(p.id)}">Delete</button></div>`).join(""):'<p style="color:#77838d;font-size:.85rem">No products added yet.</p>';
+   $("adminProductList").querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{
+     if(confirm("Delete this product?")){products=products.filter(p=>p.id!==b.dataset.delete);saveProducts();renderAll();showToast("Product deleted.");}
+   }));
+ }
+ function renderAll(){renderFilters();renderProducts();renderAdminList();}
+ function showToast(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);}
+ function openAdmin(){modal.classList.add("show");renderAdminList();}
+ function closeAdmin(){modal.classList.remove("show");}
+ $("adminOpen").addEventListener("click",openAdmin);
+ $("closeModal").addEventListener("click",closeAdmin);
+ $("cancelForm").addEventListener("click",closeAdmin);
+ modal.addEventListener("click",e=>{if(e.target===modal)closeAdmin();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAdmin();});
+ $("searchInput").addEventListener("input",renderProducts);
+ $("imageFile").addEventListener("change",e=>{
+   const file=e.target.files[0]; if(!file)return;
+   if(!file.type.startsWith("image/")){showToast("Please choose an image file.");return;}
+   if(file.size>2.5*1024*1024){showToast("Please choose an image smaller than 2.5 MB.");e.target.value="";return;}
+   const reader=new FileReader();
+   reader.onload=()=>{selectedImage=reader.result;$("imagePreview").src=selectedImage;$("imagePreview").style.display="block";};
+   reader.readAsDataURL(file);
+ });
+ $("productForm").addEventListener("submit",e=>{
+   e.preventDefault();
+   const name=$("productName").value.trim(), url=safeUrl($("productUrl").value.trim());
+   if(!name||!url){showToast("Enter a product name and a valid http(s) link.");return;}
+   if(!selectedImage){showToast("Please upload a product image.");return;}
+   const product={id:"p-"+Date.now()+"-"+Math.random().toString(16).slice(2),name,category:$("category").value.trim()||"Other",price:$("price").value.trim(),url,description:$("description").value.trim(),badge:$("badgeText").value.trim(),image:selectedImage};
+   products.unshift(product);
+   if(!saveProducts()){products.shift();return;}
+   $("productForm").reset();selectedImage="";$("imagePreview").src="";$("imagePreview").style.display="none";
+   activeCategory="All";renderAll();showToast("Product added to Steel Deals!");
+ });
+ renderAll();
+})();
+</script>
+</body>
+</html>
